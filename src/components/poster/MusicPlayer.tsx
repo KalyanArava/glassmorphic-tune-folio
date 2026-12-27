@@ -1,6 +1,8 @@
 import { Play, Pause, SkipBack, SkipForward, Volume2 } from "lucide-react";
 import type { Song } from "@/data/playlist";
 import { AlbumArt } from "./AlbumArt";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 
 type Props = {
   song: Song;
@@ -36,7 +38,7 @@ export function MusicPlayer({
   const total = durationSec && durationSec > 0 ? durationSec : song.seconds;
   const pct = Math.min(100, (progress / total) * 100);
   return (
-    <div className="animate-rise rounded-[18px] border border-poster-fg/20 bg-poster-shade/45 p-3 shadow-glass backdrop-blur-2xl">
+    <GlassCard surface="frosted" role="group" aria-label="Now playing" className="animate-rise rounded-[18px] p-3">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <AlbumArt song={song} className="h-10 w-10" />
@@ -45,25 +47,35 @@ export function MusicPlayer({
             <p className="truncate text-[0.66rem] text-poster-fg/55">{song.artist}</p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-3 text-poster-fg">
-          <button type="button" onClick={onPrev} aria-label="Previous">
-            <SkipBack className="h-4 w-4 fill-current" />
-          </button>
-          <button
+        <div className="flex shrink-0 items-center gap-2 text-poster-fg">
+          <GlassButton
             type="button"
+            size="sm"
+            onClick={onPrev}
+            aria-label="Previous"
+            className="w-8 !px-0 text-poster-fg"
+          >
+            <SkipBack aria-hidden className="fill-current" />
+          </GlassButton>
+          <GlassButton
+            type="button"
+            size="sm"
+            material="tinted"
             onClick={onToggle}
             aria-label={playing ? "Pause" : "Play"}
-            className="grid h-9 w-9 place-items-center rounded-full bg-poster-fg/92 text-poster-shade transition-transform duration-300 hover:scale-105"
+            className="w-8 bg-poster-fg/90 !px-0 text-poster-shade"
           >
-            {playing ? (
-              <Pause className="h-4 w-4 fill-current" />
-            ) : (
-              <Play className="h-4 w-4 fill-current" />
-            )}
-          </button>
-          <button type="button" onClick={onNext} aria-label="Next">
-            <SkipForward className="h-4 w-4 fill-current" />
-          </button>
+            {playing ? <Pause aria-hidden className="fill-current" /> : <Play aria-hidden className="fill-current" />}
+          </GlassButton>
+          <GlassButton
+            type="button"
+            size="sm"
+            onClick={onNext}
+            aria-label="Next"
+            className="w-8 !px-0 text-poster-fg"
+          >
+            <SkipForward aria-hidden className="fill-current" />
+          </GlassButton>
         </div>
       </div>
 
@@ -87,6 +99,6 @@ export function MusicPlayer({
           className="h-[3px] w-14 shrink-0 cursor-pointer appearance-none rounded-full bg-poster-fg/20 accent-poster-fg"
         />
       </div>
-    </div>
+    </GlassCard>
   );
 }

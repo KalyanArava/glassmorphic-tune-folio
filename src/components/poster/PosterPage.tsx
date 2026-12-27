@@ -10,7 +10,7 @@ type Props = {
 
 export function PosterPage({ children, reservePlayerSpace = false }: Props) {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-poster-shade font-sans text-poster-fg">
+    <main className="dark relative min-h-screen overflow-hidden bg-poster-shade font-sans text-poster-fg">
       <div className="pointer-events-none fixed inset-0">
         <img
           src={personMobile.url}

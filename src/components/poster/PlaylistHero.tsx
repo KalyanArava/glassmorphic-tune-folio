@@ -2,6 +2,7 @@ import avatar from "@/assets/avatar.jpg.asset.json";
 import { Play, Shuffle, ExternalLink } from "lucide-react";
 import type { Playlist } from "@/data/playlist";
 import { site } from "@/data/site";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 export function PlaylistHero({
   playlist,
@@ -42,28 +43,40 @@ export function PlaylistHero({
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <button
+        <GlassButton
           type="button"
           onClick={onPlayAll}
-          className="inline-flex items-center gap-2 rounded-full bg-poster-fg/92 px-6 py-2.5 text-[0.9rem] font-medium text-poster-shade shadow-glass backdrop-blur-md transition-transform duration-300 hover:scale-[1.03]"
+          material="tinted"
+          size="md"
+          icon={<Play aria-hidden className="fill-current" />}
+          iconPosition="start"
+          className="bg-poster-fg/90 text-poster-shade"
         >
-          <Play className="h-4 w-4 fill-current" /> Play all
-        </button>
-        <button
+          Play all
+        </GlassButton>
+        <GlassButton
           type="button"
           onClick={onShuffle}
-          className="inline-flex items-center gap-2 rounded-full border border-poster-fg/20 bg-poster-shade/45 px-6 py-2.5 text-[0.9rem] font-medium text-poster-fg shadow-glass backdrop-blur-md transition-transform duration-300 hover:scale-[1.03]"
+          material="tinted"
+          size="md"
+          icon={<Shuffle aria-hidden />}
+          iconPosition="start"
+          className="bg-poster-shade/45 text-poster-fg"
         >
-          <Shuffle className="h-4 w-4" /> Shuffle
-        </button>
-        <a
-          href={playlist.url}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-yt-red/50 bg-yt-red/15 px-5 py-2.5 text-[0.82rem] font-medium text-poster-fg shadow-glass backdrop-blur-md transition-transform duration-300 hover:scale-[1.03]"
+          Shuffle
+        </GlassButton>
+        <GlassButton
+          asChild
+          material="tinted"
+          size="md"
+          icon={<ExternalLink aria-hidden />}
+          iconPosition="start"
+          className="bg-yt-red/25 text-poster-fg"
         >
-          <ExternalLink className="h-3.5 w-3.5" /> YouTube
-        </a>
+          <a href={playlist.url} target="_blank" rel="noreferrer">
+            YouTube
+          </a>
+        </GlassButton>
       </div>
     </section>
   );

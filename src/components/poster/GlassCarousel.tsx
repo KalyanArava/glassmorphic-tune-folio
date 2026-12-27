@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Song } from "@/data/playlist";
 import { AmbientArtwork } from "@/components/poster/AmbientArtwork";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 type Props = {
   songs: Song[];
@@ -211,32 +212,32 @@ export function GlassCarousel({ songs, activeId, activeArtwork, playing, onPlay 
       </div>
 
       <div className="flex items-center justify-between px-2 pb-1">
-        <Button
-          variant="glass"
-          size="icon"
+        <GlassButton
+          material="tinted"
+          size="sm"
           type="button"
           onClick={() => go(-1)}
           aria-label="Previous track in carousel"
           title="Previous track"
-          className="h-9 w-9 rounded-full transition-[background-color,border-color,transform] duration-200 active:scale-95 motion-reduce:transition-none"
+          className="w-8 bg-poster-shade/45 !px-0 text-poster-fg"
         >
           <ChevronLeft aria-hidden />
-        </Button>
+        </GlassButton>
         <p className="text-[0.56rem] uppercase tracking-[0.24em] text-poster-fg/45" aria-live="polite">
           <span className="sr-only">{current.title}. </span>
           {mod(center, len) + 1} / {len}
         </p>
-        <Button
-          variant="glass"
-          size="icon"
+        <GlassButton
+          material="tinted"
+          size="sm"
           type="button"
           onClick={() => go(1)}
           aria-label="Next track in carousel"
           title="Next track"
-          className="h-9 w-9 rounded-full transition-[background-color,border-color,transform] duration-200 active:scale-95 motion-reduce:transition-none"
+          className="w-8 bg-poster-shade/45 !px-0 text-poster-fg"
         >
           <ChevronRight aria-hidden />
-        </Button>
+        </GlassButton>
       </div>
     </section>
   );

@@ -13,3 +13,4 @@
 - Carousel gestures batch visual updates through animation frames and keep browsing separate from the existing audio state to preserve continuous playback.
 - Lyric seeking shares the proportional plain-text timeline in src/lib/lyric-timing.ts and calls the existing player's seek API, avoiding a second playback system.
 - AmbientArtwork crossfades preloaded artwork behind carousel cards using CSS blur rather than canvas sampling, avoiding cross-origin palette failures and following the global active track.
+- Liquid Glass UI components live verbatim in src/components/liquid-glass; customise them through documented props and classes so upstream updates stay safe.

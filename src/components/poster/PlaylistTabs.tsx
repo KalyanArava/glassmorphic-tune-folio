@@ -1,5 +1,5 @@
 import type { Playlist } from "@/data/playlist";
-import { Button } from "@/components/ui/button";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 
 type Props = {
   playlists: Playlist[];
@@ -9,25 +9,13 @@ type Props = {
 
 export function PlaylistTabs({ playlists, activeKey, onSelect }: Props) {
   return (
-    <div
-      role="tablist"
+    <GlassTabs<Playlist["key"]>
       aria-label="Playlists"
-      className="mt-6 inline-flex gap-1 rounded-full border border-poster-fg/20 bg-poster-shade/45 p-1 shadow-glass backdrop-blur-2xl"
-    >
-      {playlists.map((p) => (
-        <Button
-          key={p.key}
-          type="button"
-          role="tab"
-          aria-selected={p.key === activeKey}
-          data-selected={p.key === activeKey}
-          variant="playlistTab"
-          onClick={() => onSelect(p.key)}
-          className="h-8 rounded-full px-4 py-1.5 text-[0.72rem] font-medium transition-[background-color,color,box-shadow] duration-300 motion-reduce:transition-none"
-        >
-          {p.label}
-        </Button>
-      ))}
-    </div>
+      size="md"
+      value={activeKey}
+      onValueChange={onSelect}
+      options={playlists.map((playlist) => ({ value: playlist.key, label: playlist.label }))}
+      className="mt-6 max-w-full"
+    />
   );
 }
